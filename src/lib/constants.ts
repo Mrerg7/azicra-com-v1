@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://azicra.com';
 export const SITE_NAME = 'azicra.com';
 export const ACQUISITION_EMAIL = 'sales@desertrich.com';
-export const GOOGLE_SITE_VERIFICATION = 'ReplaceWithRealGSCVerificationToken';
+export const GOOGLE_SITE_VERIFICATION = 'E4s6qwBbLpc5S83_CUxdxC0Ivy-0B0GQbYpsMPUfieM';
 
 /** Cloudflare Images CDN — hero / OG */
 export const HERO_IMAGE_URL =
