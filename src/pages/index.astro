@@ -1,0 +1,376 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import InquiryModal from '../components/InquiryModal.astro';
+import { SITE_NAME, ACQUISITION_EMAIL, acquisitionMailto } from '../lib/constants';
+
+const siteCopy = await getCollection('siteCopy');
+const home = siteCopy.find((entry) => entry.id === 'home');
+
+const title = home?.data.title ?? `${SITE_NAME} — Premium Domain for Arizona ICRA | Healthcare Construction`;
+const description = home?.data.description ?? 'Acquire azicra.com — the clean, professional .com brand for Arizona ICRA (Infection Control Risk Assessment). The perfect domain for contractors, consultants, training, and compliance services focused on healthcare construction in Arizona.';
+
+const mailto = acquisitionMailto();
+---
+
+<BaseLayout title={title} description={description}>
+  <Nav />
+
+  <!-- Hero Section -->
+  <header class="healthcare-gradient text-white">
+    <div class="max-w-screen-2xl mx-auto px-8 pt-16 pb-20 md:pt-20 md:pb-24">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-3xl mb-6 border border-white/20">
+          <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+          <span class="text-sm font-medium tracking-wide">EXCLUSIVELY AVAILABLE</span>
+        </div>
+
+        <h1 class="text-6xl md:text-7xl leading-[1.05] tracking-tighter font-semibold mb-4">
+          azicra.com
+        </h1>
+
+        <p class="max-w-3xl text-2xl md:text-3xl text-teal-100 tracking-tight mb-3">
+          The professional brand for Arizona ICRA.
+        </p>
+
+        <p class="max-w-2xl text-lg text-teal-200/90 mb-9">
+          Own the clean .com that instantly identifies your business as Arizona's trusted expert in Infection Control Risk Assessment for healthcare construction and renovation.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button onclick="openModal()"
+                  class="group inline-flex items-center justify-center gap-x-3 px-8 py-4 bg-white text-teal-700 font-semibold text-lg rounded-3xl hover:bg-teal-50 active:bg-white transition-all shadow-xl shadow-black/10">
+            <span>Secure This Domain</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 group-active:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7l7 7-7 7" />
+            </svg>
+          </button>
+
+          <a href="#opportunity"
+             class="inline-flex items-center justify-center gap-x-2 px-7 py-4 border border-white/30 hover:bg-white/10 text-white font-medium rounded-3xl transition-all text-lg">
+            <span>Explore the Opportunity</span>
+          </a>
+        </div>
+
+        <div class="mt-8 flex items-center gap-x-6 text-sm">
+          <div class="flex items-center -space-x-1">
+            <div class="w-6 h-6 bg-white/20 rounded-full border border-white/40"></div>
+            <div class="w-6 h-6 bg-white/20 rounded-full border border-white/40"></div>
+            <div class="w-6 h-6 bg-white/20 rounded-full border border-white/40"></div>
+          </div>
+          <span class="text-teal-200 text-sm">Arizona's premier brand for ICRA expertise in healthcare construction</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Trust / Stats Bar -->
+  <div class="border-b border-slate-200 bg-white">
+    <div class="max-w-screen-2xl mx-auto px-8 py-5">
+      <div class="flex flex-wrap justify-center md:justify-between items-center gap-x-8 gap-y-4 text-center md:text-left">
+        <div class="flex items-center gap-x-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" /></svg>
+          <span class="font-medium text-sm text-slate-600">Clean .com — professional and established</span>
+        </div>
+        <div class="flex items-center gap-x-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" /></svg>
+          <span class="font-medium text-sm text-slate-600">Arizona healthcare construction is booming (Mayo, Banner, and more)</span>
+        </div>
+        <div class="flex items-center gap-x-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" /></svg>
+          <span class="font-medium text-sm text-slate-600">ICRA expertise is now essential for Arizona contractors</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- The Opportunity Section -->
+  <section id="opportunity" class="max-w-screen-2xl mx-auto px-8 pt-16 pb-12">
+    <div class="max-w-3xl mb-10">
+      <div class="uppercase tracking-[2px] text-teal-600 text-xs font-semibold mb-2">ARIZONA HEALTHCARE CONSTRUCTION</div>
+      <h2 class="section-header tracking-tighter">Arizona's healthcare construction boom demands ICRA expertise.</h2>
+      <p class="mt-4 text-lg text-slate-600">Arizona is experiencing major healthcare construction activity, including the $1.9 billion Mayo Clinic Phoenix campus transformation, multiple Banner Health expansions, new hospitals in Tucson and Northern Arizona, and ongoing renovations across the Phoenix metro. Every one of these projects requires rigorous Infection Control Risk Assessment (ICRA) protocols. Contractors, consultants, and training providers with deep Arizona ICRA knowledge have a significant advantage in winning and executing this work.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="bg-white border border-slate-200 rounded-3xl p-7 modern-card">
+        <div class="flex justify-between items-start">
+          <div>
+            <div class="text-5xl font-semibold tracking-tighter text-slate-900">$1.9B</div>
+            <div class="text-teal-600 font-medium mt-1">Mayo Clinic Phoenix Campus Transformation</div>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-teal-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-5.25 0H21m0 0v12m0-12V3" /></svg>
+        </div>
+        <p class="text-sm text-slate-500 mt-5 leading-snug">Major expansion including new procedural building, ORs, and patient units — requiring sophisticated ICRA planning and execution throughout.</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-3xl p-7 modern-card">
+        <div class="flex justify-between items-start">
+          <div>
+            <div class="text-5xl font-semibold tracking-tighter text-slate-900">Ongoing</div>
+            <div class="text-teal-600 font-medium mt-1">Banner Health &amp; Regional Expansions</div>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-teal-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" /></svg>
+        </div>
+        <p class="text-sm text-slate-500 mt-5 leading-snug">Multiple active projects across Phoenix metro and statewide, plus new hospital development in Tucson and Northern Arizona.</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-3xl p-7 modern-card">
+        <div class="flex justify-between items-start">
+          <div>
+            <div class="text-5xl font-semibold tracking-tighter text-slate-900">High Demand</div>
+            <div class="text-teal-600 font-medium mt-1">ICRA-capable contractors are in short supply</div>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+        </div>
+        <p class="text-sm text-slate-500 mt-5 leading-snug">Arizona's rapid growth in healthcare construction is creating strong demand for contractors and consultants who truly understand ICRA protocols.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Brand Section -->
+  <section id="brand" class="bg-white border-y border-slate-200 py-16">
+    <div class="max-w-screen-2xl mx-auto px-8">
+      <div class="max-w-3xl mb-10">
+        <div class="uppercase tracking-[2px] text-teal-600 text-xs font-semibold mb-2">THE AZICRA BRAND</div>
+        <h2 class="section-header tracking-tighter">What azicra.com represents.</h2>
+        <p class="mt-4 text-lg text-slate-600">This is the professional brand for the Arizona-based company or practice that specializes in Infection Control Risk Assessment for healthcare construction — whether as a contractor, consultant, trainer, or compliance partner serving the Grand Canyon State.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-slate-50 border border-slate-100 rounded-3xl p-6 modern-card">
+          <div class="w-11 h-11 flex items-center justify-center bg-teal-100 text-teal-600 rounded-2xl mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
+          </div>
+          <h4 class="font-semibold text-lg tracking-tight mb-2">Arizona ICRA Contractors</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">Position your construction or renovation company as Arizona's go-to contractor for ICRA-compliant work in occupied healthcare facilities across the state.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-100 rounded-3xl p-6 modern-card">
+          <div class="w-11 h-11 flex items-center justify-center bg-teal-100 text-teal-600 rounded-2xl mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+          </div>
+          <h4 class="font-semibold text-lg tracking-tight mb-2">Arizona ICRA Consulting</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">Build a respected consulting practice helping Arizona hospitals, architects, and contractors navigate ICRA requirements on local projects.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-100 rounded-3xl p-6 modern-card">
+          <div class="w-11 h-11 flex items-center justify-center bg-teal-100 text-teal-600 rounded-2xl mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
+          </div>
+          <h4 class="font-semibold text-lg tracking-tight mb-2">Arizona ICRA Training</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">Develop and deliver targeted ICRA training programs for Arizona contractors, unions, and facility teams working on local healthcare projects.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-100 rounded-3xl p-6 modern-card">
+          <div class="w-11 h-11 flex items-center justify-center bg-teal-100 text-teal-600 rounded-2xl mb-5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 8.944 11.623 1.751.433 3.593.433 5.344 0C19.176 20.04 23 15.342 23 9.749c0-1.142-.226-2.233-.628-3.24M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          </div>
+          <h4 class="font-semibold text-lg tracking-tight mb-2">Arizona Compliance Partner</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">Become the trusted local partner for ICRA documentation, monitoring programs, and regulatory preparation on Arizona healthcare construction projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why This Domain Section -->
+  <section id="why-domain" class="max-w-screen-2xl mx-auto px-8 py-16">
+    <div class="max-w-3xl mb-9">
+      <div class="uppercase tracking-[2px] text-teal-600 text-xs font-semibold mb-2">THE STRATEGIC ASSET</div>
+      <h2 class="section-header tracking-tighter">Why azicra.com is a strong Arizona brand.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="bg-white border border-slate-200 p-7 rounded-3xl modern-card">
+        <div class="flex items-center gap-x-3 mb-4">
+          <div class="text-teal-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+          </div>
+          <h4 class="font-semibold text-xl tracking-tight">Clear Arizona Identity</h4>
+        </div>
+        <p class="text-slate-600">"AZ ICRA" instantly communicates Arizona focus. It's clean, professional, and immediately tells local hospitals, contractors, and partners that you specialize in Arizona healthcare construction compliance.</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 p-7 rounded-3xl modern-card">
+        <div class="flex items-center gap-x-3 mb-4">
+          <div class="text-teal-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+          </div>
+          <h4 class="font-semibold text-xl tracking-tight">Professional Email &amp; Presence</h4>
+        </div>
+        <p class="text-slate-600">@azicra.com addresses look established and local. Perfect for proposals, contracts, marketing, and building credibility with Arizona health systems and contractors.</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 p-7 rounded-3xl modern-card">
+        <div class="flex items-center gap-x-3 mb-4">
+          <div class="text-teal-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" /></svg>
+          </div>
+          <h4 class="font-semibold text-xl tracking-tight">Clean &amp; Brandable .com</h4>
+        </div>
+        <p class="text-slate-600">Short, memorable, and easy to spell and say. Performs exceptionally well on business cards, vehicle graphics, job site signage, and digital marketing in the Arizona market.</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 p-7 rounded-3xl modern-card">
+        <div class="flex items-center gap-x-3 mb-4">
+          <div class="text-teal-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+          </div>
+          <h4 class="font-semibold text-xl tracking-tight">Strong Local Search Alignment</h4>
+        </div>
+        <p class="text-slate-600">Excellent match for Arizona-focused searches such as "ICRA Arizona", "Arizona ICRA contractor", "ICRA training Phoenix", and related local B2B terms.</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 p-7 rounded-3xl modern-card">
+        <div class="flex items-center gap-x-3 mb-4">
+          <div class="text-teal-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182" /></svg>
+          </div>
+          <h4 class="font-semibold text-xl tracking-tight">Built for Arizona's Market</h4>
+        </div>
+        <p class="text-slate-600">Arizona's growing population, aging healthcare infrastructure, and major ongoing projects (Mayo, Banner, etc.) ensure long-term demand for specialized ICRA expertise in the state.</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 p-7 rounded-3xl modern-card">
+        <div class="flex items-center gap-x-3 mb-4">
+          <div class="text-teal-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" /></svg>
+          </div>
+          <h4 class="font-semibold text-xl tracking-tight">Multiple Arizona-Focused Paths</h4>
+        </div>
+        <p class="text-slate-600">ICRA contractor or renovation firm • Local consulting practice • Arizona-specific training programs • Compliance support for Phoenix and statewide projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Models Section -->
+  <section class="bg-slate-900 text-white py-16">
+    <div class="max-w-screen-2xl mx-auto px-8">
+      <div class="max-w-2xl mb-9">
+        <div class="text-teal-400 text-xs tracking-[2px] font-semibold mb-2">BUILD YOUR ARIZONA ICRA BUSINESS</div>
+        <h2 class="text-4xl tracking-tighter font-semibold">Practical ways to activate azicra.com in Arizona.</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-6 rounded-3xl transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-teal-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
+          <h5 class="font-semibold mb-1.5">Arizona ICRA Contractor</h5>
+          <p class="text-sm text-white/70">Operate as a specialized contractor focused on ICRA-compliant healthcare construction and renovation projects across Arizona.</p>
+        </div>
+        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-6 rounded-3xl transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-teal-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+          <h5 class="font-semibold mb-1.5">Arizona ICRA Consulting Practice</h5>
+          <p class="text-sm text-white/70">Build a respected local consulting firm helping Arizona hospitals and contractors with ICRA planning and compliance.</p>
+        </div>
+        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-6 rounded-3xl transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-teal-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
+          <h5 class="font-semibold mb-1.5">Arizona ICRA Training Programs</h5>
+          <p class="text-sm text-white/70">Develop and deliver targeted training for Arizona contractors, unions, and facility teams working on local healthcare projects.</p>
+        </div>
+        <div class="bg-white/5 hover:bg-white/10 border border-white/10 p-6 rounded-3xl transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-teal-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 8.944 11.623 1.751.433 3.593.433 5.344 0C19.176 20.04 23 15.342 23 9.749c0-1.142-.226-2.233-.628-3.24M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          <h5 class="font-semibold mb-1.5">Arizona Compliance Support</h5>
+          <p class="text-sm text-white/70">Provide ICRA documentation, monitoring programs, and regulatory preparation services for projects across the state.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who It's Perfect For -->
+  <section class="max-w-screen-2xl mx-auto px-8 py-16 border-b border-slate-200">
+    <div class="max-w-3xl">
+      <h2 class="section-header tracking-tighter mb-3">Who should acquire azicra.com?</h2>
+      <p class="text-lg text-slate-600">This clean professional .com is ideal for individuals and companies ready to own the clearest Arizona-focused brand in ICRA healthcare construction.</p>
+    </div>
+
+    <div class="mt-8 grid md:grid-cols-3 gap-x-6 gap-y-4 text-sm">
+      <div class="flex gap-x-4">
+        <div class="mt-1 text-teal-600 flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
+        </div>
+        <div>
+          <div class="font-semibold">Arizona Healthcare Contractors</div>
+          <div class="text-slate-600 text-sm">Launch or rebrand a specialized division focused on ICRA-compliant work on Arizona hospital and clinic projects.</div>
+        </div>
+      </div>
+      <div class="flex gap-x-4">
+        <div class="mt-1 text-teal-600 flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+        </div>
+        <div>
+          <div class="font-semibold">Arizona ICRA Consultants</div>
+          <div class="text-slate-600 text-sm">Establish the leading local consulting practice for ICRA planning and compliance on Arizona healthcare construction.</div>
+        </div>
+      </div>
+      <div class="flex gap-x-4">
+        <div class="mt-1 text-teal-600 flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" /></svg>
+        </div>
+        <div>
+          <div class="font-semibold">Arizona Training Providers</div>
+          <div class="text-slate-600 text-sm">Build Arizona-specific ICRA training and certification programs for local contractors and facility teams.</div>
+        </div>
+      </div>
+      <div class="flex gap-x-4">
+        <div class="mt-1 text-teal-600 flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" /></svg>
+        </div>
+        <div>
+          <div class="font-semibold">Established Arizona Construction Firms</div>
+          <div class="text-slate-600 text-sm">Add a high-margin, specialized healthcare construction arm under a clear and credible Arizona brand.</div>
+        </div>
+      </div>
+      <div class="flex gap-x-4">
+        <div class="mt-1 text-teal-600 flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+        </div>
+        <div>
+          <div class="font-semibold">Joint Venture &amp; Preferred Partners</div>
+          <div class="text-slate-600 text-sm">Position the brand as the go-to Arizona ICRA partner for larger firms bidding on local healthcare projects.</div>
+        </div>
+      </div>
+      <div class="flex gap-x-4">
+        <div class="mt-1 text-teal-600 flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" /></svg>
+        </div>
+        <div>
+          <div class="font-semibold">Strategic Domain Investors</div>
+          <div class="text-slate-600 text-sm">Acquire a clean, professional Arizona-focused .com domain with clear commercial application in a growing local niche.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA / Acquire Section -->
+  <section id="acquire" class="max-w-screen-2xl mx-auto px-8 py-20">
+    <div class="max-w-2xl mx-auto text-center">
+      <div class="premium-badge mb-4">EXCLUSIVE OPPORTUNITY</div>
+
+      <h2 class="text-5xl tracking-tighter font-semibold mb-4">Own Arizona's ICRA brand.</h2>
+      <p class="text-xl text-slate-600 max-w-md mx-auto">azicra.com is available for acquisition. Secure the clean, professional .com that positions you as Arizona's trusted expert in Infection Control Risk Assessment for healthcare construction.</p>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="openModal()"
+                class="w-full sm:w-auto px-10 py-4 bg-teal-600 hover:bg-teal-700 active:bg-teal-800 transition-all text-white font-semibold text-lg rounded-3xl flex items-center justify-center gap-x-3 shadow-lg shadow-teal-600/30">
+          <span>Submit Acquisition Inquiry</span>
+        </button>
+
+        <a href={mailto}
+           class="w-full sm:w-auto px-8 py-4 border border-slate-300 hover:bg-slate-100 transition-all font-medium text-slate-700 rounded-3xl flex items-center justify-center gap-x-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+          <span>{ACQUISITION_EMAIL}</span>
+        </a>
+      </div>
+
+      <div class="mt-8 text-xs text-slate-500 flex items-center justify-center gap-x-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
+        <span>Confidential inquiries • Professional escrow transfer • Fast closing available</span>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+  <InquiryModal />
+</BaseLayout>
