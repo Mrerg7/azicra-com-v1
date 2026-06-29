@@ -1,2 +1,1 @@
-# www → apex canonical redirect
-https://www.azicra.com/* https://azicra.com/:splat 301!
+# Static single-page site — no redirects needed
