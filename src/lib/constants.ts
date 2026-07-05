@@ -1,4 +1,13 @@
 export const SITE_URL = 'https://azicra.com';
+export const CANONICAL_HOME = `${SITE_URL}/`;
+
+/** Build a canonical URL from a pathname, always using the production host. */
+export function canonicalUrl(pathname: string): string {
+  const normalized = pathname.startsWith('/') ? pathname : `/${pathname}`;
+  if (normalized === '/') return CANONICAL_HOME;
+  const withSlash = normalized.endsWith('/') ? normalized : `${normalized}/`;
+  return `${SITE_URL}${withSlash}`;
+}
 export const SITE_NAME = 'azicra.com';
 export const ACQUISITION_EMAIL = 'sales@desertrich.com';
 export const GOOGLE_SITE_VERIFICATION = 'E4s6qwBbLpc5S83_CUxdxC0Ivy-0B0GQbYpsMPUfieM';

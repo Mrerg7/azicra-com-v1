@@ -1,13 +1,15 @@
-# Canonical Link header for root path
-/
-  Link: <https://azicra.com/>; rel="canonical"
-
 # Security headers for HTML
 /*.html
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# 404 pages must not be indexed
+/404/
+  X-Robots-Tag: noindex
+/404.html
+  X-Robots-Tag: noindex
 
 # Cache static assets
 /assets/*

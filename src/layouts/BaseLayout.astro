@@ -1,21 +1,27 @@
 ---
 import '../styles/global.css';
 import StructuredData from '../components/StructuredData.astro';
-import { SITE_NAME, SITE_URL, HERO_IMAGE_URL, GOOGLE_SITE_VERIFICATION } from '../lib/constants';
+import { SITE_NAME, HERO_IMAGE_URL, GOOGLE_SITE_VERIFICATION, canonicalUrl } from '../lib/constants';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  structuredData?: boolean;
+  canonicalPath?: string;
 }
 
 const {
   title = `${SITE_NAME} — Premium Domain for Arizona ICRA | Healthcare Construction`,
   description = 'Acquire azicra.com — the clean, professional .com brand for Arizona ICRA (Infection Control Risk Assessment). The perfect domain for contractors, consultants, training, and compliance services focused on healthcare construction in Arizona.',
   noindex = false,
+  structuredData = true,
+  canonicalPath,
 } = Astro.props;
 
-const canonical = Astro.url.href;
+const canonical = canonicalPath
+  ? canonicalUrl(canonicalPath)
+  : canonicalUrl(Astro.url.pathname);
 const ogImage = HERO_IMAGE_URL;
 const themeColor = '#0D9488';
 ---
@@ -73,7 +79,7 @@ const themeColor = '#0D9488';
     />
     <link rel="preconnect" href="https://imagedelivery.net" />
 
-    <StructuredData />
+    {structuredData && <StructuredData />}
   </head>
   <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
     <slot />
