@@ -9,3 +9,11 @@ directory = "./dist"
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
+
+[[routes]]
+pattern = "azicra.com"
+custom_domain = true
+
+[[routes]]
+pattern = "www.azicra.com"
+custom_domain = true
