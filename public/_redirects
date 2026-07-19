@@ -1,8 +1,0 @@
-# Normalize duplicate URL variants to canonical homepage
-/index.html / 301
-/index.htm / 301
-/home / 301
-/home/ / 301
-
-# Consolidate 404 variants
-/404.html /404/ 301

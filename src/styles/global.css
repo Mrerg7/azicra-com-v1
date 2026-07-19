@@ -34,8 +34,9 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply bg-slate-50 text-slate-900 antialiased overflow-x-hidden;
     font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
   }
 
   ::selection {
